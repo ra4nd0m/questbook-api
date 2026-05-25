@@ -3,6 +3,8 @@ package com.enw.questbook_api.quest;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
+import org.springframework.http.HttpStatus;
 
 import com.enw.questbook_api.chapter.Chapter;
 import com.enw.questbook_api.chapter.ChapterRepository;
@@ -20,6 +22,10 @@ public class QuestService {
     }
 
     public List<QuestResponse> getByChapterId(Long chapterId) {
+        if (!chapterRepository.existsById(chapterId)) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Chapter not found");
+        }
+
         return questRepository.findByChapterIdOrderByIdAsc(chapterId)
                 .stream()
                 .map(QuestResponse::new)
@@ -28,7 +34,7 @@ public class QuestService {
 
     public QuestResponse create(Long chapterId, CreateQuestRequest request) {
         Chapter chapter = chapterRepository.findById(chapterId)
-                .orElseThrow();
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Chapter not found"));
 
         Quest quest = new Quest();
         quest.title = request.title;
@@ -41,7 +47,7 @@ public class QuestService {
 
     public QuestResponse complete(Long questId) {
         Quest quest = questRepository.findById(questId)
-                .orElseThrow();
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Quest not found"));
 
         quest.completed = true;
 
@@ -50,7 +56,7 @@ public class QuestService {
 
     public QuestResponse uncomplete(Long questId) {
         Quest quest = questRepository.findById(questId)
-                .orElseThrow();
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Quest not found"));
 
         quest.completed = false;
 

@@ -4,8 +4,9 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+import jakarta.validation.Valid;
+
 @RestController
-@CrossOrigin(origins = "http://localhost:3000")
 @RequestMapping("/chapters")
 public class ChapterController {
     private final ChapterService service;
@@ -20,7 +21,7 @@ public class ChapterController {
     }
 
     @PostMapping
-    public Chapter create(@RequestBody Chapter chapter) {
+    public Chapter create(@Valid @RequestBody Chapter chapter) {
         return service.create(chapter);
     }
 }

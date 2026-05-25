@@ -2,11 +2,12 @@ package com.enw.questbook_api.quest;
 
 import java.util.List;
 
+import jakarta.validation.Valid;
+
 import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping
-@CrossOrigin(origins = "http://localhost:3000")
 public class QuestController {
     private final QuestService service;
 
@@ -22,7 +23,7 @@ public class QuestController {
     @PostMapping("/chapters/{chapterId}/quests")
     public QuestResponse create(
             @PathVariable Long chapterId,
-            @RequestBody CreateQuestRequest request) {
+            @Valid @RequestBody CreateQuestRequest request) {
         return service.create(chapterId, request);
     }
 
